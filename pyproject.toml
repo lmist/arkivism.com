@@ -1,0 +1,27 @@
+[project]
+name = "arkivism-mcp"
+version = "0.1.0"
+description = "Arkivism public-domain search: CLI and MCP server"
+readme = "README.md"
+authors = [
+    { name = "oxfern", email = "286927284+oxfern@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "mcp>=1.9",
+]
+
+[project.scripts]
+arkivism-mcp = "arkivism_mcp:main"
+arkivism = "arkivism_mcp.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.7,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+]
